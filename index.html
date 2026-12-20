@@ -141,6 +141,30 @@ form .fine{grid-column:1/-1;font-size:12px;color:var(--mute)}
   .band img{height:clamp(260px,60vw,420px)}
   .band .said{position:static;max-width:none;margin:0;padding:14px 0 0;background:none}
 }
+
+/* ---- unit cards ---- */
+.thead{display:none}
+#rows.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,3.4vw,44px) clamp(20px,2.6vw,34px)}
+.cards .unit{display:flex;flex-direction:column;align-items:stretch;padding:0;border:0}
+.cards .unit .shot{overflow:hidden;background:#dcdfdb;aspect-ratio:4/3}
+.cards .unit .shot img{width:100%;height:100%;object-fit:cover;transition:transform .7s ease}
+.cards .unit:hover .shot img{transform:scale(1.03)}
+.cards .unit .card{width:100%;padding-block:15px 20px;border-bottom:1px solid var(--line2)}
+.cards .crow{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.cards .unit .no{font-family:'Readex',sans-serif;font-size:12px;color:var(--mute);letter-spacing:.08em}
+.cards .unit .st{margin:0}
+.cards .unit h3{font-size:clamp(19px,1.9vw,24px);margin-top:6px}
+.cards .unit .where{margin-top:4px}
+.cards .unit .spec{margin-top:10px;font-size:13.5px}
+.cards .unit .money{text-align:start;margin-top:12px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cards .unit .money b{display:inline;font-size:clamp(20px,2.1vw,26px)}
+.cards .unit .money small{display:inline}
+.wa{display:inline-flex;align-items:center;gap:8px;margin-top:15px;border:1px solid var(--ink);padding:10px 16px;font-size:13.5px;line-height:1;transition:background .25s,color .25s}
+.wa:hover{background:var(--ink);color:var(--ground)}
+@media(max-width:760px){
+  #rows.cards{grid-template-columns:1fr;gap:30px}
+  .cards .unit .shot{aspect-ratio:3/2}
+}
 </style>
 </head>
 <body>
@@ -211,93 +235,79 @@ form .fine{grid-column:1/-1;font-size:12px;color:var(--mute)}
 
 <section class="sched" id="units">
   <div class="shell">
-    <div class="thead">
-      <span data-en="No.">م</span>
-      <span></span>
-      <span data-en="Unit">الوحدة</span>
-      <span data-en="Area / rooms">المساحة والغرف</span>
-      <span style="text-align:end" data-en="Price">السعر</span>
-    </div>
-    <div id="rows">
+    <div id="rows" class="cards">
       <article class="unit" data-type="flat" data-area="zamalek" data-band="low">
-        <span class="no">01</span>
-        <a class="th" href="#ask"><img src="assets/p1.webp" width="1600" height="1067" alt="صالة شقة في الزمالك، صورة توضيحية"></a>
-        <div>
+        <div class="shot"><img loading="lazy" src="assets/p1.webp" width="1600" height="1067" alt="صالة شقة في الزمالك، صورة توضيحية"></div>
+        <div class="card">
+          <div class="crow"><span class="no">01</span><span class="st sale" data-en="For sale">للبيع</span></div>
           <h3 data-en="Flat, Zamalek">شقة، الزمالك</h3>
           <p class="where" data-en="Brazil Street · 3rd floor · lift">شارع البرازيل · الدور التالت · أسانسير</p>
+          <div class="spec"><span>95 م²</span><span><span data-en="2 rooms">2 غرف</span></span><span><span data-en="1 bath">1 حمام</span></span><span><span data-en="Now">تسليم فوري</span></span></div>
+          <div class="money"><b>4,200,000 <small data-en="EGP">ج.م</small></b></div>
+          <a class="wa" href="#ask"><span data-en="Ask on WhatsApp">اسأل على واتساب</span><span aria-hidden="true">&#8599;</span></a>
         </div>
-        <div class="spec">
-          <span>95 م²</span><span><span data-en="2 rooms">2 غرف</span></span><span><span data-en="1 bath">1 حمام</span></span><span><span data-en="Now">تسليم فوري</span></span>
-        </div>
-        <div class="money"><b>4,200,000 <small data-en="EGP">ج.م</small></b><span class="st sale" data-en="For sale">للبيع</span></div>
       </article>
 
       <article class="unit" data-type="flat" data-area="mohandessin" data-band="rent">
-        <span class="no">02</span>
-        <a class="th" href="#ask"><img src="assets/p2.webp" width="1600" height="2133" alt="غرفة في شقة بالمهندسين، صورة توضيحية"></a>
-        <div>
+        <div class="shot"><img loading="lazy" src="assets/p2.webp" width="1600" height="2133" alt="غرفة في شقة بالمهندسين، صورة توضيحية"></div>
+        <div class="card">
+          <div class="crow"><span class="no">02</span><span class="st" data-en="For rent">للإيجار</span></div>
           <h3 data-en="Flat, Mohandessin">شقة، المهندسين</h3>
           <p class="where" data-en="Lebanon Street · 7th floor · two lifts">شارع لبنان · الدور السابع · أسانسيرين</p>
+          <div class="spec"><span>130 م²</span><span><span data-en="3 rooms">3 غرف</span></span><span><span data-en="2 baths">2 حمام</span></span><span data-en="1-year term">مدة سنة</span></div>
+          <div class="money"><b>14,000 <small data-en="EGP / month">ج.م / شهر</small></b><small data-en="Furnished">مفروشة</small></div>
+          <a class="wa" href="#ask"><span data-en="Ask on WhatsApp">اسأل على واتساب</span><span aria-hidden="true">&#8599;</span></a>
         </div>
-        <div class="spec">
-          <span>130 م²</span><span><span data-en="3 rooms">3 غرف</span></span><span><span data-en="2 baths">2 حمام</span></span><span data-en="1-year term">مدة سنة</span>
-        </div>
-        <div class="money"><b>14,000 <small data-en="EGP / month">ج.م / شهر</small></b><small data-en="Furnished">مفروشة</small><span class="st" data-en="For rent">للإيجار</span></div>
       </article>
 
       <article class="unit" data-type="villa" data-area="sheikhzayed" data-band="high">
-        <span class="no">03</span>
-        <a class="th" href="#ask"><img src="assets/p4.webp" width="1600" height="2133" alt="فيلا بحديقة في الشيخ زايد، صورة توضيحية"></a>
-        <div>
+        <div class="shot"><img loading="lazy" src="assets/p4.webp" width="1600" height="2133" alt="فيلا بحديقة في الشيخ زايد، صورة توضيحية"></div>
+        <div class="card">
+          <div class="crow"><span class="no">03</span><span class="st sale" data-en="For sale">للبيع</span></div>
           <h3 data-en="Villa, Sheikh Zayed">فيلا، الشيخ زايد</h3>
           <p class="where" data-en="First district · 200 m² garden · two cars">الحي الأول · حديقة 200 م² · جراج لعربيتين</p>
+          <div class="spec"><span>320 م²</span><span><span data-en="5 rooms">5 غرف</span></span><span><span data-en="4 baths">4 حمام</span></span><span><span data-en="3 floors">3 أدوار</span></span></div>
+          <div class="money"><b>11,500,000 <small data-en="EGP">ج.م</small></b><small data-en="Ready">جاهزة</small></div>
+          <a class="wa" href="#ask"><span data-en="Ask on WhatsApp">اسأل على واتساب</span><span aria-hidden="true">&#8599;</span></a>
         </div>
-        <div class="spec">
-          <span>320 م²</span><span><span data-en="5 rooms">5 غرف</span></span><span><span data-en="4 baths">4 حمام</span></span><span><span data-en="3 floors">3 أدوار</span></span>
-        </div>
-        <div class="money"><b>11,500,000 <small data-en="EGP">ج.م</small></b><small data-en="Ready">جاهزة</small><span class="st sale" data-en="For sale">للبيع</span></div>
       </article>
 
       <article class="unit" data-type="flat" data-area="maadi" data-band="mid">
-        <span class="no">04</span>
-        <a class="th" href="#ask"><img src="assets/p3.webp" width="1600" height="1067" alt="صالة شقة في المعادي، صورة توضيحية"></a>
-        <div>
+        <div class="shot"><img loading="lazy" src="assets/p3.webp" width="1600" height="1067" alt="صالة شقة في المعادي، صورة توضيحية"></div>
+        <div class="card">
+          <div class="crow"><span class="no">04</span><span class="st sale" data-en="For sale">للبيع</span></div>
           <h3 data-en="Flat, Maadi">شقة، المعادي</h3>
           <p class="where" data-en="Degla · 2nd floor · quiet street">دجلة · الدور التاني · شارع هادي</p>
+          <div class="spec"><span>180 م²</span><span><span data-en="3 rooms">3 غرف</span></span><span><span data-en="3 baths">3 حمام</span></span><span data-en="March handover">تسليم مارس</span></div>
+          <div class="money"><b>6,750,000 <small data-en="EGP">ج.م</small></b><small data-en="10% down">مقدم 10%</small></div>
+          <a class="wa" href="#ask"><span data-en="Ask on WhatsApp">اسأل على واتساب</span><span aria-hidden="true">&#8599;</span></a>
         </div>
-        <div class="spec">
-          <span>180 م²</span><span><span data-en="3 rooms">3 غرف</span></span><span><span data-en="3 baths">3 حمام</span></span><span data-en="March handover">تسليم مارس</span>
-        </div>
-        <div class="money"><b>6,750,000 <small data-en="EGP">ج.م</small></b><small data-en="10% down">مقدم 10%</small><span class="st sale" data-en="For sale">للبيع</span></div>
       </article>
 
       <article class="unit" data-type="office" data-area="nasrcity" data-band="rent">
-        <span class="no">05</span>
-        <a class="th" href="#ask"><img src="assets/p6.webp" width="1600" height="1067" alt="مساحة مكتبية في مدينة نصر، صورة توضيحية"></a>
-        <div>
+        <div class="shot"><img loading="lazy" src="assets/p6.webp" width="1600" height="1067" alt="مساحة مكتبية في مدينة نصر، صورة توضيحية"></div>
+        <div class="card">
+          <div class="crow"><span class="no">05</span><span class="st" data-en="For rent">للإيجار</span></div>
           <h3 data-en="Office, Nasr City">مكتب، مدينة نصر</h3>
           <p class="where" data-en="Abbas El Akkad · 5th floor · meeting room">عباس العقاد · الدور الخامس · أوضة اجتماعات</p>
+          <div class="spec"><span>110 م²</span><span><span data-en="3 rooms">3 مكاتب</span></span><span><span data-en="2 baths">2 حمام</span></span><span data-en="3-year term">مدة 3 سنين</span></div>
+          <div class="money"><b>28,000 <small data-en="EGP / month">ج.م / شهر</small></b><small data-en="Semi-finished">نص تشطيب</small></div>
+          <a class="wa" href="#ask"><span data-en="Ask on WhatsApp">اسأل على واتساب</span><span aria-hidden="true">&#8599;</span></a>
         </div>
-        <div class="spec">
-          <span>110 م²</span><span><span data-en="3 rooms">3 مكاتب</span></span><span><span data-en="2 baths">2 حمام</span></span><span data-en="3-year term">مدة 3 سنين</span>
-        </div>
-        <div class="money"><b>28,000 <small data-en="EGP / month">ج.م / شهر</small></b><small data-en="Semi-finished">نص تشطيب</small><span class="st" data-en="For rent">للإيجار</span></div>
       </article>
 
       <article class="unit" data-type="flat" data-area="smouha" data-band="mid">
-        <span class="no">06</span>
-        <a class="th" href="#ask"><img src="assets/p7.webp" width="1600" height="1073" alt="صالة شقة في سموحة، صورة توضيحية"></a>
-        <div>
+        <div class="shot"><img loading="lazy" src="assets/p7.webp" width="1600" height="1073" alt="صالة شقة في سموحة، صورة توضيحية"></div>
+        <div class="card">
+          <div class="crow"><span class="no">06</span><span class="st sale" data-en="For sale">للبيع</span></div>
           <h3 data-en="Flat, Smouha">شقة، سموحة</h3>
           <p class="where" data-en="Alexandria · 9th floor · sea side">الإسكندرية · الدور التاسع · على البحر</p>
+          <div class="spec"><span>210 م²</span><span><span data-en="4 rooms">4 غرف</span></span><span><span data-en="3 baths">3 حمام</span></span><span data-en="Now">تسليم فوري</span></div>
+          <div class="money"><b>5,900,000 <small data-en="EGP">ج.م</small></b><small data-en="3% cash off">خصم كاش 3%</small></div>
+          <a class="wa" href="#ask"><span data-en="Ask on WhatsApp">اسأل على واتساب</span><span aria-hidden="true">&#8599;</span></a>
         </div>
-        <div class="spec">
-          <span>210 م²</span><span><span data-en="4 rooms">4 غرف</span></span><span><span data-en="3 baths">3 حمام</span></span><span data-en="Now">تسليم فوري</span>
-        </div>
-        <div class="money"><b>5,900,000 <small data-en="EGP">ج.م</small></b><small data-en="3% cash off">خصم كاش 3%</small><span class="st sale" data-en="For sale">للبيع</span></div>
       </article>
-    </div>
-    <p class="empty" id="empty" data-en="Nothing on the list matches that. Widen the budget, or call: sometimes a unit is signed before it goes on the page.">مفيش حاجة على الجدول بالوصف ده. وسّع الميزانية، أو كلّمنا: ساعات الوحدة بتتوقّع قبل ما تطلع على الصفحة.</p>
+     id="empty" data-en="Nothing on the list matches that. Widen the budget, or call: sometimes a unit is signed before it goes on the page.">مفيش حاجة على الجدول بالوصف ده. وسّع الميزانية، أو كلّمنا: ساعات الوحدة بتتوقّع قبل ما تطلع على الصفحة.</p>
   </div>
 </section>
 
@@ -352,7 +362,7 @@ form .fine{grid-column:1/-1;font-size:12px;color:var(--mute)}
           <label for="q-msg" data-en="Anything else">أي حاجة تانية</label>
           <textarea id="q-msg" rows="2" placeholder="بدور على حاجة قريبة من المترو، ومحتاج جراج." data-ph-en="Something near the metro, and I need parking."></textarea>
         </div>
-        <p class="fine" data-en="A design sample: this form sends nowhere and stores nothing.">نموذج تصميم: الفورم مش بتبعت لحاجة، ومفيش بيانات بتتسجّل.</p>
+        <p class="fine" data-en="Design sample: the button opens WhatsApp with what you wrote here; you send it yourself.">نموذج تصميم: الزرار بيفتح واتساب برسالة فيها اللي كتبته، وإنت اللي بتبعتها.</p>
         <button class="go" type="submit" data-en="Send it">ابعت</button>
         <p class="ok" id="ok" data-en="That is the whole sample form. On a live site this reaches the office and you get a reply the same day.">كده خلصنا نموذج الفورم. في موقع شغّال، ده كان هيوصل المكتب، والرد بيجيلك في نفس اليوم.</p>
       </form>
@@ -457,6 +467,84 @@ form .fine{grid-column:1/-1;font-size:12px;color:var(--mute)}
     form.querySelector('button[type="submit"]').disabled=true;
   });
   count(6);
+})();
+</script>
+
+
+<script>
+/* ==========================================================
+   واتساب — رقم واحد للصفحة كلها، في السطر اللي تحت وبس.
+   غيّره هنا، وكل أزرار الصفحة (الفورم وأزرار الوحدات) تتحوّل عليه.
+   ========================================================== */
+var WA_NUMBER = "201003320215";
+
+(function () {
+  var num = String(WA_NUMBER).replace(/\D/g, "");
+  var labels = {"name": ["الاسم", "Name"], "phone": ["الموبايل", "Mobile"], "service": ["الخدمة", "Service"], "day": ["اليوم", "Day"], "matter": ["نوع الموضوع", "Type of matter"], "piece": ["القطعة", "The piece"], "engraving": ["النقش", "Engraving"], "plan": ["الخطة", "The plan"], "time": ["الساعة", "Time"], "people": ["عدد الأفراد", "People"], "note": ["ملاحظة", "Note"], "type": ["المكان", "Place"], "area": ["المساحة", "Area"], "unit": ["الوحدة", "Unit"], "msg": ["ملاحظات", "Notes"]};
+  var opener = {ar: "عايز أعرف عن وحدة من مِفتاح — من صفحة النموذج", en: "I would like to ask about a unit at Meftah — from the design sample page"};
+  var unitBrand = "مِفتاح", unitBrandEn = "Meftah";
+
+  function isEn() { return document.documentElement.lang === "en"; }
+  function clean(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
+  function send(msg) {
+    if (!num) return false;
+    window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(msg), "_blank", "noopener");
+    return true;
+  }
+  function showNote(el, text) {
+    if (!el) return;
+    el.textContent = text;
+    el.hidden = false; el.removeAttribute("hidden");
+    if (el.classList) el.classList.add("on");
+  }
+
+  /* 1) the form: same fields, but the request goes to WhatsApp */
+  var f = document.querySelector("form");
+  if (f) {
+    var fnote = document.getElementById("form-note") || document.getElementById("ok");
+    f.addEventListener("submit", function (e) {
+      var en = isEn();
+      var nm = f.querySelector('[name="name"]') || document.getElementById("q-name") || f.querySelector('input[type="text"]');
+      var ph = f.querySelector('[name="phone"]') || document.getElementById("q-tel") || f.querySelector('input[type="tel"]');
+      var name = nm ? clean(nm.value) : "", telRaw = ph ? clean(ph.value) : "";
+      if (!name || telRaw.replace(/\D/g, "").length < 10) return;   /* the page shows its own error */
+      e.preventDefault(); e.stopImmediatePropagation();
+      var lines = [en ? opener.en : opener.ar];
+      lines.push((en ? "Name: " : "الاسم: ") + name);
+      lines.push((en ? "Mobile: " : "الموبايل: ") + telRaw);
+      [].slice.call(f.querySelectorAll("input,select,textarea")).forEach(function (el) {
+        if (el === nm || el === ph) return;
+        var v = clean(el.options ? el.options[el.selectedIndex].text : el.value);
+        if (!v) return;
+        var k = el.getAttribute("name") || (el.id || "").replace(/^q-/, "");
+        var lb = labels[k];
+        lines.push((en ? (lb ? lb[1] : k) : (lb ? lb[0] : k)) + ": " + v);
+      });
+      if (send(lines.join("\n"))) {
+        showNote(fnote, en
+          ? "WhatsApp is open with this written out. Send it from your side and the reply comes there."
+          : "واتساب فتح والرسالة مكتوبة. ابعتها من عندك والرد هيجيلك هناك.");
+      }
+    }, true);
+  }
+
+  /* 2) one button per unit (real-estate) */
+  [].slice.call(document.querySelectorAll(".wa")).forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      if (!num) return;
+      var u = a.closest(".unit"); if (!u) return;
+      ev.preventDefault();
+      var en = isEn();
+      var no = clean((u.querySelector(".no") || {}).textContent);
+      var title = clean((u.querySelector("h3") || {}).textContent);
+      var where = clean((u.querySelector(".where") || {}).textContent);
+      var price = clean((u.querySelector(".money b") || {}).textContent);
+      var msg = en
+        ? "Hello, about unit " + no + " — " + title + ", " + where + ", listed at " + price + ". From the design sample page of " + unitBrandEn + "."
+        : "السلام عليكم، بخصوص الوحدة " + no + " — " + title + "، " + where + "، السعر المكتوب " + price + ". من صفحة نموذج " + unitBrand + ".";
+      send(msg);
+    });
+  });
 })();
 </script>
 </body>
