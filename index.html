@@ -177,6 +177,7 @@ form .fine{grid-column:1/-1;font-size:12px;color:var(--mute)}
   <div class="shell">
     <a class="wordmark" href="#top">مِفتاح<span data-en="Property · Cairo &amp; Alexandria">عقارات · القاهرة والإسكندرية</span></a>
     <div class="right">
+      <a class="wa-top" data-wa href="https://wa.me/201003320215" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;border:1px solid currentColor;padding:7px 12px;font-size:12.5px;line-height:1;text-decoration:none;white-space:nowrap"><span data-en="WhatsApp">واتساب</span><span aria-hidden="true">&#8599;</span></a>
       <a href="tel:01550000000">0155 000 0000</a>
       <div class="lang" id="lang" role="group" aria-label="Language">
         <button type="button" data-lang="ar" aria-pressed="true">ع</button>
@@ -544,6 +545,15 @@ var WA_NUMBER = "201003320215";
         ? "Hello, about unit " + no + " — " + title + ", " + where + ", listed at " + price + ". From the design sample page of " + unitBrandEn + "."
         : "السلام عليكم، بخصوص الوحدة " + no + " — " + title + "، " + where + "، السعر المكتوب " + price + ". من صفحة نموذج " + unitBrand + ".";
       send(msg);
+    });
+  });
+
+  /* 3) the WhatsApp button at the top of the page */
+  [].slice.call(document.querySelectorAll("[data-wa]")).forEach(function (a) {
+    a.addEventListener("click", function (ev) {
+      if (!num) return;
+      ev.preventDefault();
+      send(isEn() ? opener.en : opener.ar);
     });
   });
 })();
